@@ -15,9 +15,9 @@ CFLAGS = -mmcu=atmega328p -DF_CPU=16000000L -DARDUINO=10819 -DARDUINO_ARCH_AVR \
 
 all: $(OUT).hex
 
-$(OUT).hex: $(SRC) env.h $(LANG_DIR)/ceu $(LANG_DIR)/src/ceu.h
+$(OUT).hex: $(SRC) env.ceu env.h $(LANG_DIR)/ceu $(LANG_DIR)/src/ceu.h
 	@mkdir -p build
-	$(LANG_DIR)/ceu $(SRC) > $(OUT).c
+	$(LANG_DIR)/ceu env.ceu $(SRC) > $(OUT).c
 	avr-gcc $(CFLAGS) $(OUT).c $(CORE)/wiring.c $(CORE)/wiring_digital.c \
 	    $(CORE)/hooks.c $(CORE)/main.cpp -o $(OUT).elf
 	avr-objcopy -O ihex -R .eeprom $(OUT).elf $@
