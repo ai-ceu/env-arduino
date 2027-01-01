@@ -1,0 +1,26 @@
+arduino.pin.mode(11, :output)
+arduino.pin.mode(12, :output)
+arduino.pin.mode(13, :output)
+
+par {
+    loop {
+        arduino.digital.write(11, true)
+        await 1s
+        arduino.digital.write(11, false)
+        await 1s
+    }
+} with {
+    loop {
+        arduino.digital.write(12, true)
+        await 500ms
+        arduino.digital.write(12, false)
+        await 500ms
+    }
+} with {
+    loop {
+        arduino.digital.write(13, true)
+        await 250ms
+        arduino.digital.write(13, false)
+        await 250ms
+    }
+}
