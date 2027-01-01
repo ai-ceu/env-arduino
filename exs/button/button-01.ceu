@@ -1,7 +1,7 @@
 arduino.pin.mode(2,  :input)
 arduino.pin.mode(13, :output)
 
-arduino.digital.write(13, arduino.digital.read(2))
+arduino.digital.write(13) <-- arduino.digital.read(2)
 
 loop e on :pin &[n=2] {
     arduino.digital.write(13, e.v)
