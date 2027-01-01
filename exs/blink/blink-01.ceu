@@ -1,11 +1,8 @@
-#include "out.ceu"
-#include "wclock.ceu"
+arduino.pin.mode(13, :output)
 
-output high/low OUT_13;
-
-loop do
-    emit OUT_13(high);
-    await 1s;
-    emit OUT_13(low);
-    await 1s;
-end
+loop {
+    arduino.digital.write(13, true)
+    await 1s
+    arduino.digital.write(13, false)
+    await 1s
+}
