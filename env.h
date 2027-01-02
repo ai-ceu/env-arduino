@@ -1,4 +1,4 @@
-// Ceu: the main loop of Arduino, included by `env.ceu`.
+// Ceu: the functions of `env.ceu` that are larger.
 
 // The last value of each pin that the program awaits.
 #define CEU_OLD(evt,n) static bool ceu_old_##evt;
@@ -19,20 +19,28 @@ static void ceu_pin (int evt, uint8_t n, bool* old) {
     }
 }
 
-void setup (void) {
+// The first values, before the program starts.
+static void ceu_first (void) {
 #define CEU_FIRST(evt,n) ceu_old_##evt = digitalRead(n);
     CEU_AWAITS_pin(CEU_FIRST)
-    ceu_go(0);
 }
 
-// Each round emits the time that passed, and the input pins that changed.
-void loop (void) {
-#ifdef CEU_CLOCK
-    static uint32_t old = 0;
-    uint32_t now = micros();
-    ceu_clock(now - old);
-    old = now;
-#endif
+// Emits the input pins that changed.
+static void ceu_pins (void) {
 #define CEU_PIN(evt,n) ceu_pin(evt, n, &ceu_old_##evt);
     CEU_AWAITS_pin(CEU_PIN)
+}
+
+// The time that passed since the last call, in microseconds, if the program
+// awaits time.
+static long ceu_elapsed (void) {
+#if defined(CEU_CLOCK) || defined(CEU_AWAIT_clock)
+    static uint32_t old = 0;
+    uint32_t now = micros();
+    long dt = now - old;
+    old = now;
+    return dt;
+#else
+    return 0;
+#endif
 }
