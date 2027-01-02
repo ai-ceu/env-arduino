@@ -12,7 +12,7 @@ static void ceu_pin (int evt, uint8_t n, bool* old) {
         return;
     }
 #endif
-    Ceu_pin e = { n, digitalRead(n) };
+    Ceu_pin e = { evt, digitalRead(n) };
     if (e.v != *old) {
         *old = e.v;
         ceu_emit(evt, &e);
