@@ -1,4 +1,4 @@
-task Blink (pin :pin, dt :int) -> :never {
+task Blink (pin :int, dt :int) -> :never {
     arduino.pin.mode(pin, :output)
     loop {
         arduino.digital.write(pin, true)
@@ -8,8 +8,8 @@ task Blink (pin :pin, dt :int) -> :never {
     }
 }
 
-spawn Blink(:pin.11, 1s)
-spawn Blink(:pin.12, 500ms)
-spawn Blink(:pin.13, 250ms)
+spawn Blink(:int :pin.11, 1s)
+spawn Blink(:int :pin.12, 500ms)
+spawn Blink(:int :pin.13, 250ms)
 
 await :never

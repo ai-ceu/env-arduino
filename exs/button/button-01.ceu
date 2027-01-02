@@ -1,8 +1,8 @@
-arduino.pin.mode(:pin.2,  :input)
-arduino.pin.mode(:pin.13, :output)
+arduino.pin.mode(:int :pin.2,  :input)
+arduino.pin.mode(:int :pin.13, :output)
 
-arduino.digital.write(:pin.13) <-- arduino.digital.read(:pin.2)
+arduino.digital.write(:int :pin.13) <-- arduino.digital.read(:int :pin.2)
 
 loop e on :pin.2 {
-    arduino.digital.write(:pin.13, e)
+    arduino.digital.write(:int :pin.13, e)
 }

@@ -1,8 +1,8 @@
-arduino.pin.mode(:pin.13, :output)
+arduino.pin.mode(:int :pin.13, :output)
 
 loop {
-    arduino.digital.write(:pin.13, true)
+    arduino.digital.write(:int :pin.13, true)
     await 1s
-    arduino.digital.write(:pin.13, false)
+    arduino.digital.write(:int :pin.13, false)
     await 1s
 }
